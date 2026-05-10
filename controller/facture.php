@@ -44,7 +44,7 @@ if(isset($_POST['btn'])){
                 "total" => $total
             ];
 
-            $message = "Facture générée ✅";
+            $message = "Facture générée";
         }
     }
 }
@@ -59,7 +59,7 @@ if(isset($_POST['btn'])){
 </head>
 <body>
 
-<h2>🧾 Générer une facture</h2>
+<h2>Générer une facture</h2>
 
 <form method="POST">
 
@@ -90,7 +90,7 @@ if(isset($_POST['btn'])){
 
 <hr>
 
-<h3>📄 FACTURE</h3>
+<h3>FACTURE</h3>
 
 <p>Produit : <?= htmlspecialchars($resultat['label']) ?></p>
 <p>Prix unitaire : <?= $resultat['prix'] ?> FCFA</p>
