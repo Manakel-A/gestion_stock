@@ -1,0 +1,38 @@
+<?php
+	$menu='<ul>';
+	$menu.='<li>Tableau de bord</li>';
+	$menu.='<li>Produit</li>';
+	$menu.='<li>Facturation</li>';
+	$menu.='<li>Deconnexion</li>';
+	$menu.='</ul>';
+	ob_start();
+?>
+<h2>Gestion des produits</h2>
+<form method="POST" action="index.php?controller=product">
+    <input type="hidden" name="id" value="<?= $prod_id ?>">
+    <input type="text" name="label" placeholder="Label" value="<?= htmlspecialchars($prod_label) ?>" required><br />
+    <input type="number" name="quantity" placeholder="Quantité" value="<?= htmlspecialchars($prod_quantity) ?>" required>
+    <input type="text" name="price" placeholder="Prix" value="<?= htmlspecialchars($prod_price) ?>" required><br />
+    <button type="submit" name="btn" value="add">Ajouter</button>
+    <button type="submit" name="btn" value="update">Modifier</button>
+</form>
+<table border="1">
+	<?php
+		echo '<tr><th>Actions</th><th>Label</th><th>Quantité</th><th>Prix</th></tr>';
+		while($dt = $req->fetch()){
+	?>
+<tr>
+    <td>
+        <a href="index.php?controller=product&task=modif&id=<?= $dt['prod_id'] ?>">Modifier</a> |
+        <a href="index.php?controller=product&task=suppr&id=<?= $dt['prod_id'] ?>" onclick="return confirm('Supprimer ce produit ?')">Supprimer</a>
+    </td>
+    <td><?= htmlspecialchars($dt['prod_label']) ?></td>
+    <td><?= htmlspecialchars($dt['prod_qt']) ?></td>
+    <td><?= htmlspecialchars($dt['prod_price']) ?></td>
+</tr>
+<?php 
+	}
+	echo '</table>';
+	$content=ob_get_clean();
+	require 'template.html';
+?>
