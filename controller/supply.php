@@ -12,10 +12,8 @@ $stock_date = '';
 $stock_quantity = ''; 
 $prod_id = '';
 
-// 🔄 Charger produits
 $reqProducts = $db->query("SELECT prod_id, prod_label FROM product");
 
-// ✅ AJOUT
 if(isset($_POST['btn']) && $_POST['btn'] == 'add'){
 
     $product_id = $_POST['product_id'];
@@ -34,7 +32,7 @@ if(isset($_POST['btn']) && $_POST['btn'] == 'add'){
     }
 }
 
-// ✅ MODIFIER
+// MODIFIER
 if(isset($_POST['btn']) && $_POST['btn'] == 'update'){
 
     $id = $_POST['id'];
@@ -42,14 +40,14 @@ if(isset($_POST['btn']) && $_POST['btn'] == 'update'){
     $quantity = $_POST['quantity'];
     $date = $_POST['date'];
 
-    // 🔥 récupérer ancienne quantité
+    // récupérer ancienne quantité
     $stmt = $db->prepare("SELECT stock_quantity, prod_id FROM supply WHERE stock_id = ?");
     $stmt->execute([$id]);
     $old = $stmt->fetch();
 
     if($old){
 
-        // 🔥 corriger stock produit
+        //corriger stock produit
         $diff = $quantity - $old['stock_quantity'];
 
         $stmt = $db->prepare("UPDATE product SET prod_quantity = prod_quantity + ? WHERE prod_id = ?");
@@ -65,7 +63,7 @@ if(isset($_POST['btn']) && $_POST['btn'] == 'update'){
     }
 }
 
-// ✅ SUPPRIMER
+//SUPPRIMER
 if(isset($_GET['task']) && $_GET['task']=='suppr' && isset($_GET['id'])){
 
     $id = $_GET['id'];
@@ -89,7 +87,7 @@ if(isset($_GET['task']) && $_GET['task']=='suppr' && isset($_GET['id'])){
     exit();
 }
 
-// ✅ CHARGER POUR MODIF
+//CHARGER POUR MODIF
 if(isset($_GET['task']) && $_GET['task']=='modif' && isset($_GET['id'])){
 
     $stmt = $db->prepare("SELECT * FROM supply WHERE stock_id=?");
